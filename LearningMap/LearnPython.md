@@ -1,5 +1,5 @@
 
-# 預計學習章節
+# 預計學習
 
 ## Tutorial
 
@@ -19,28 +19,10 @@
 
 <https://docs.python.org/3.15/reference/index.html#reference-index>
 
-- Chapter 2：Lexical Analysis
-- Chapter 3：Data Model
-- Chapter 4：Execution Model
-- Chapter 5：Import System
-- Chapter 6：Expressions
-- Chapter 7：Simple Statements
-- Chapter 8：Compound Statements
+- 查詢
 
 ## Standard Library
 
 <https://docs.python.org/3.15/library/index.html?utm_source=chatgpt.com>
 
-- re
-- json
-- hashlib
-- ipaddress
-- base64
-- urllib.parse
-- logging
-- unittest
-- argparse
-
-## 其他
-
-- Type Hint、Docstring、OOP
+- 查詢
