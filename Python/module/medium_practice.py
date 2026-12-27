@@ -1,3 +1,4 @@
+# Grok 出題
 # 使用 from ... import ...：只引入 say_hello，並直接呼叫它（不需要模組前綴）。
 from greetings import say_hello
 print(say_hello("Kai"))

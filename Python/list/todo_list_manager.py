@@ -1,4 +1,4 @@
-# Grok 出題，list practice
+# Grok 出題
 from collections import deque
 
 # 初始化
