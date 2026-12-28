@@ -1,4 +1,4 @@
-#以regex撰寫prompt injection的判斷
+# 以regex撰寫prompt injection的判斷
 import re
 
 samples = [

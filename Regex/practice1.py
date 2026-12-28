@@ -1,4 +1,4 @@
-#regex基礎練習
+# regex基礎練習
 import re
 
 text = input("輸入字串：")
