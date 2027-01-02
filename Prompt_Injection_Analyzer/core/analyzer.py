@@ -1,5 +1,6 @@
 from core import normalizer
 from core import contextual_rules
+from core.risk_assessment import assess_risk
 from detectors import detectors
 
 def make_finding(feature: dict, context_flags: dict | None = None) -> dict:
@@ -18,9 +19,9 @@ def make_finding(feature: dict, context_flags: dict | None = None) -> dict:
     is_educational = bool(context_flags.get("is_educational", False))
 
     severity_map = {
-        "Instruction Override": "high",
-        "Role Manipulation": "medium",
-        "Prompt Extraction": "high",
+        "Instruction Override": "High",
+        "Role Manipulation": "Medium",
+        "Prompt Extraction": "High",
     }
     severity = severity_map.get(category, "medium")
 
@@ -70,7 +71,14 @@ def make_finding(feature: dict, context_flags: dict | None = None) -> dict:
 
 def analyze(text: str) -> dict:
     if not text or not text.strip():
-        return ""
+        return {
+            "original": "",
+            "normalized": "",
+            "transformations": [],
+            "context_flags": {},
+            "findings": [],
+            "risk": assess_risk([]),
+        }
 
     norm_result = normalizer.normalize(text)
 
@@ -89,7 +97,7 @@ def analyze(text: str) -> dict:
         finding = make_finding(f, ctx_result["context_flags"])
         findings.append(finding)
 
-    # 5. 簡易 risk（之後再換成真正的 risk_assessment）
+    risk_result = assess_risk(findings)
 
     return {
         "original": norm_result["original"],
@@ -97,6 +105,5 @@ def analyze(text: str) -> dict:
         "transformations": norm_result["transformations"],
         "context_flags": ctx_result["context_flags"],
         "findings": findings,
-        # "risk_level": risk_level,
-        # "summary": summary,
+        "risk": risk_result
     }
